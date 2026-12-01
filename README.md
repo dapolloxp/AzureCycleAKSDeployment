@@ -53,6 +53,21 @@ This builds an insiders/testing image; it is not a pinned production-release rec
 
 To build on AlmaLinux 9 instead, use the [plain Dockerfile](./docker/cyclecloud8/Dockerfile) (`-f Dockerfile`). It installs the stable CycleCloud 8 repository on the latest `almalinux:9` base image.
 
+### Build and test a selected container
+
+From the repository root, use the [build-and-test script](./docker/build-and-test.sh)
+to build one variant and run both mount regressions and the full smoke suite:
+
+```bash
+bash docker/build-and-test.sh ubuntu
+# Other choices: ubuntu-insiders, almalinux
+```
+
+The script requires Docker, Bash, and OpenSSL. It uses the correct build context
+regardless of the current directory and stops on the first build or test failure.
+The built image remains locally as `cyclecloud-build-test:<variant>`; nothing is
+pushed to a registry.
+
 ### Smoke-test the image before pushing
 
 From the repository root, run the [container smoke test](./docker/cyclecloud8/tests/smoke.sh):

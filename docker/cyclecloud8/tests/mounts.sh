@@ -10,8 +10,13 @@ if [[ ${1:-} != --container ]]; then
     tests_dir=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
     exec docker run --rm --pull=never --network none --read-only --user 0:0 \
         --tmpfs /tmp:mode=1777 \
-        --tmpfs /opt/cycle_server:exec \
+        --tmpfs /opt/cycle_server/system:rw,exec,uid=0,gid=1169,mode=2775 \
+        --tmpfs /opt/cycle_server/config:rw,exec,uid=0,gid=1169,mode=2775 \
+        --tmpfs /opt/cycle_server/work:rw,exec,uid=0,gid=1169,mode=2775 \
+        --tmpfs /opt/cycle_server/data:uid=0,gid=1169,mode=2775 \
         --tmpfs /opt/cycle_server/data/ads:exec \
+        --tmpfs /opt/cycle_server/logs:uid=0,gid=1169,mode=2775 \
+        --tmpfs /opt/cycle_server/util:rw,exec,uid=0,gid=1169,mode=2775 \
         --tmpfs /opt_cycle_server \
         --tmpfs /test-bin:exec \
         --mount "type=bind,source=$tests_dir/mounts.sh,target=/mounts.sh,readonly" \
